@@ -101,8 +101,8 @@ export function CompareClient({ initialA, initialB }: Props) {
               .replace('paas', 'PaaS')
               .replace('saas', 'SaaS')
               .replace('on-premise', 'On-Prem'),
-            [scenarioA.name]: Math.round(rowA.totalMonthlyInr),
-            [scenarioB.name]: Math.round(rowB?.totalMonthlyInr ?? 0),
+            a: Math.round(rowA.totalMonthlyInr),
+            b: Math.round(rowB?.totalMonthlyInr ?? 0),
           };
         })
       : [];
@@ -240,8 +240,8 @@ export function CompareClient({ initialA, initialB }: Props) {
                         contentStyle={{ borderRadius: '10px', fontSize: '12px' }}
                       />
                       <Legend wrapperStyle={{ fontSize: '12px' }} />
-                      <Bar dataKey={scenarioA.name} fill="#2563eb" radius={[6, 6, 0, 0]} />
-                      <Bar dataKey={scenarioB.name} fill="#059669" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="a" name={scenarioA.name} fill="#2563eb" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="b" name={scenarioB.name} fill="#059669" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
