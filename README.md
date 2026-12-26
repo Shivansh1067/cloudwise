@@ -149,7 +149,7 @@ Returns JSON containing `input`, `systemParameters`, `trafficSummary`, `selected
 - **Live Deployed Frontend:** https://cloudwise-new.vercel.app/
 - **Backend Health Endpoint:** https://cloudwise-new.vercel.app/health
 - **Public GitHub Repository:** `https://github.com/Shivansh1067/cloudwise`
-- **Demo Video (2–3 min):** `UPDATE_WITH_YOUTUBE_OR_DRIVE_LINK`
+- **Demo Video (2–3 min):** `https://drive.google.com/file/d/10bTu48h3g-X6NQhK0Ap0aNLr2I-JrNV8/view?usp=sharing`
 
 ---
 
