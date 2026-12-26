@@ -118,7 +118,6 @@ Open `http://localhost:3000`.
 | `GET` | `/api/scenarios` | Lists up to 50 saved scenarios from Neon Postgres |
 | `POST` | `/api/scenarios` | Validates, estimates, and saves a scenario; returns shareable `id` |
 | `GET` | `/api/scenarios/[id]` | Fetches a single saved scenario by ID |
-| `DELETE` | `/api/scenarios/[id]` | Deletes a saved scenario by ID |
 | `POST` | `/api/parse-workload` | Converts plain-English description to structured workload JSON |
 
 #### Sample `POST /api/estimate` Request
@@ -147,8 +146,8 @@ Returns JSON containing `input`, `systemParameters`, `trafficSummary`, `selected
 
 ## 7. Important Links
 
-- **Live Deployed Frontend:** `UPDATE_WITH_VERCEL_URL`
-- **Backend Health Endpoint:** `UPDATE_WITH_VERCEL_URL/health`
+- **Live Deployed Frontend:** https://cloudwise-new.vercel.app/
+- **Backend Health Endpoint:** https://cloudwise-new.vercel.app/health
 - **Public GitHub Repository:** `https://github.com/Shivansh1067/cloudwise`
 - **Demo Video (2–3 min):** `UPDATE_WITH_YOUTUBE_OR_DRIVE_LINK`
 
