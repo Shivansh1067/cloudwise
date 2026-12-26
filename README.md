@@ -4,8 +4,8 @@
 
 - **Project Name:** CloudWise
 - **Name:** Shivansh Srivastava
-- **Roll Number:** `UPDATE_WITH_YOUR_ROLL_NO` *(also set in `ROLL_NO` env var for `/health`)*
-- **Section:** `UPDATE_WITH_YOUR_SECTION` *(CSE 1 / CSE 2 / CSE 3 / CSE AIML / CSE DS)*
+- **Roll Number:** `2500320101103` *(also configured in `ROLL_NO` env var for `/health`)*
+- **Section:** `CSE-31`
 - **Problem Chosen:** Problem 2 · CloudWise (Fundamental Cloud Computing · 25VA302)
 - **Summary (≤ 15 words):** Startup cloud advisor recommending service/deployment models, comparing costs, and simulating 24-hour elasticity.
 

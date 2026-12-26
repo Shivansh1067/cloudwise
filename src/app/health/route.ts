@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
  * Required JSON format: { "roll_no": "...", "problem": 2, "commit": "a1b2c3d" }
  */
 export async function GET() {
-  const rollNo = process.env.ROLL_NO?.trim() || 'PENDING_ROLL_NO';
+  const rollNo = process.env.ROLL_NO?.trim() || '2500320101103';
   const commit = (
     process.env.GIT_COMMIT_SHA ||
     process.env.VERCEL_GIT_COMMIT_SHA ||
