@@ -260,6 +260,11 @@ export function EstimateResults({ estimate }: Props) {
             </BarChart>
           </ResponsiveContainer>
         </div>
+        {estimate.input.dataOnCampus && (
+          <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            Data must stay on campus: the public cloud prices below are for comparison only and do not meet this rule on their own.
+          </p>
+        )}
 
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
