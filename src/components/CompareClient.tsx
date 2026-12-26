@@ -188,14 +188,7 @@ export function CompareClient({ initialA, initialB }: Props) {
                   <Link href={`/scenario/${scenarioA.id}`} className="inline-flex items-center gap-1 text-brand-700 hover:underline">
                     Open shareable URL <ExternalLink className="h-3 w-3" />
                   </Link>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(scenarioA.id)}
-                    disabled={deletingId === scenarioA.id}
-                    className="inline-flex items-center gap-1 text-rose-600 hover:text-rose-700"
-                  >
-                    <Trash2 className="h-3 w-3" /> Delete
-                  </button>
+                  
                 </div>
               )}
             </div>
