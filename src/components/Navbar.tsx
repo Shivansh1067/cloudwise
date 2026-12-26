@@ -27,9 +27,6 @@ export function Navbar() {
               <span className="text-base font-bold tracking-tight text-slate-900">
                 CloudWise
               </span>
-              <span className="hidden rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-700 sm:inline-block">
-                Problem 2
-              </span>
             </div>
             <p className="text-[11px] text-slate-500">ABES Cloud Cost &amp; Elasticity Advisor</p>
           </div>
@@ -56,15 +53,6 @@ export function Navbar() {
               </Link>
             );
           })}
-          <a
-            href="/health"
-            target="_blank"
-            rel="noreferrer"
-            className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            /health
-          </a>
         </nav>
 
         <button
@@ -96,15 +84,6 @@ export function Navbar() {
                 </Link>
               );
             })}
-            <a
-              href="/health"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Backend /health endpoint
-            </a>
           </div>
         </div>
       )}

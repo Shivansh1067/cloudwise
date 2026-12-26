@@ -118,14 +118,14 @@ export function CompareClient({ initialA, initialB }: Props) {
           Compare Any Two Saved Scenarios
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Select two saved scenarios from Neon Postgres to inspect cost, elasticity waste, SLA breaches, and recommendations side by side.
+          Select two saved scenarios to inspect cost, elasticity waste, SLA breaches, and recommendations side by side.
         </p>
       </div>
 
       {loading ? (
         <div className="cw-card flex items-center justify-center gap-2 p-12 text-sm text-slate-600">
           <Loader2 className="h-4 w-4 animate-spin text-brand-600" />
-          Loading saved scenarios from cloud database…
+          Loading saved scenarios…
         </div>
       ) : dbMissing ? (
         <div className="cw-card border-amber-200 bg-amber-50/70 p-6">
@@ -157,7 +157,7 @@ export function CompareClient({ initialA, initialB }: Props) {
             Save at least 2 scenarios to compare side by side
           </p>
           <p className="mt-1 text-sm text-slate-500">
-            Currently {scenarios.length} saved scenario{scenarios.length === 1 ? '' : 's'} found in Neon Postgres.
+            Currently {scenarios.length} saved scenario{scenarios.length === 1 ? '' : 's'} found.
           </p>
           <Link href="/" className="cw-btn-primary mt-4 inline-flex">
             Create &amp; Save Scenarios

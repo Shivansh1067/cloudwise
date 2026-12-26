@@ -550,7 +550,7 @@ export function EstimateResults({ estimate }: Props) {
           <div className="flex items-start justify-between gap-2">
             <div>
               <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-700">
-                Bonus · Mixed Plan Optimizer
+                Mixed Plan Optimizer
               </span>
               <h3 className="mt-1.5 text-lg font-bold text-slate-900">
                 Reserved Base + On-Demand Peak
@@ -614,7 +614,7 @@ export function EstimateResults({ estimate }: Props) {
           <div className="flex items-start justify-between gap-2">
             <div>
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700">
-                Bonus · Break-Even Analysis
+                Break-Even Analysis
               </span>
               <h3 className="mt-1.5 text-lg font-bold text-slate-900">
                 On-Premise vs Cloud Cumulative Cost

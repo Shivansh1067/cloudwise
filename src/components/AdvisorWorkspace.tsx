@@ -5,19 +5,16 @@ import Link from 'next/link';
 import {
   AlertCircle,
   Check,
-  Code2,
   Copy,
   FileDown,
   Loader2,
   Save,
   Sparkles,
   Wand2,
-  X,
   ExternalLink,
 } from 'lucide-react';
 import {
   DEFAULT_WORKLOAD_INPUT,
-  SYSTEM_PARAMETERS,
   WORKLOAD_TEMPLATES,
   type IaaSVmSizeId,
 } from '@/config/cloudwise.config';
@@ -60,9 +57,6 @@ export function AdvisorWorkspace({ initialEstimate }: Props) {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [savedLink, setSavedLink] = useState<{ id: string; url: string } | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
-
-  // JSON preview modal
-  const [showJson, setShowJson] = useState(false);
 
   const runEstimateApi = useCallback(async (payload: Required<WorkloadInput>) => {
     setCalculating(true);
@@ -216,28 +210,12 @@ export function AdvisorWorkspace({ initialEstimate }: Props) {
       {/* Compact Hero Header */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-            <Sparkles className="h-3.5 w-3.5" />
-            ABES Cloud Rate Card · Simulated Costs
-          </span>
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Cloud Service-Model &amp; Cost Advisor
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-600">
             Enter your startup workload or pick a template to compare On-demand IaaS, Reserved IaaS, PaaS, SaaS, and On-premise across a 30-day month and 24-hour elastic traffic curve.
           </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-700">
-            Util target: <strong>{Math.round(SYSTEM_PARAMETERS.targetUtilisation * 100)}%</strong>
-          </span>
-          <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-700">
-            Min inst: <strong>{SYSTEM_PARAMETERS.minInstances}</strong>
-          </span>
-          <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium text-slate-700">
-            Scale delay: <strong>{SYSTEM_PARAMETERS.scaleUpDelayHours}h</strong>
-          </span>
         </div>
       </div>
 
@@ -252,9 +230,6 @@ export function AdvisorWorkspace({ initialEstimate }: Props) {
               <h2 className="text-sm font-bold text-slate-900">
                 Describe in Plain English
               </h2>
-              <span className="ml-auto rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
-                AI Bonus
-              </span>
             </div>
             <textarea
               rows={2}
@@ -460,6 +435,10 @@ export function AdvisorWorkspace({ initialEstimate }: Props) {
                 })}
               </div>
 
+              <details className="mt-2">
+                <summary className="cursor-pointer text-xs font-medium text-brand-700 hover:underline">
+                  Edit hourly traffic
+                </summary>
               {/* Comma-separated quick edit */}
               <input
                 type="text"
@@ -469,13 +448,8 @@ export function AdvisorWorkspace({ initialEstimate }: Props) {
                 className="cw-input mt-2 font-mono text-[11px]"
               />
               <p className="mt-1 text-[10px] text-slate-500">
-                Paste 24 comma-separated req/s values (00:00 → 23:00), or edit hours individually below.
+                Paste 24 comma-separated req/s values (00:00 → 23:00), or edit single hours below.
               </p>
-
-              <details className="mt-2">
-                <summary className="cursor-pointer text-xs font-medium text-brand-700 hover:underline">
-                  Edit individual hours (00:00–23:00)
-                </summary>
                 <div className="mt-2 grid grid-cols-4 gap-1.5">
                   {form.hourlyTraffic.map((val, h) => (
                     <div key={h} className="rounded border border-slate-200 bg-white px-1.5 py-1">
@@ -515,10 +489,10 @@ export function AdvisorWorkspace({ initialEstimate }: Props) {
                 ) : (
                   <Save className="h-4 w-4" />
                 )}
-                {saving ? 'Saving to Neon Postgres…' : 'Save & Get Shareable URL'}
+                {saving ? 'Saving…' : 'Save & Get Shareable URL'}
               </button>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2">
                 <button
                   type="button"
                   onClick={() => exportEstimateToPdf(estimate, savedLink?.url)}
@@ -526,14 +500,6 @@ export function AdvisorWorkspace({ initialEstimate }: Props) {
                 >
                   <FileDown className="h-3.5 w-3.5" />
                   Export PDF
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowJson(true)}
-                  className="cw-btn-secondary text-xs"
-                >
-                  <Code2 className="h-3.5 w-3.5" />
-                  View JSON
                 </button>
               </div>
 
@@ -579,34 +545,6 @@ export function AdvisorWorkspace({ initialEstimate }: Props) {
           <EstimateResults estimate={estimate} />
         </div>
       </div>
-
-      {/* JSON API Inspector Modal */}
-      {showJson && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-          <div className="flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-              <div>
-                <h3 className="text-sm font-bold text-slate-900">
-                  POST /api/estimate — JSON Response
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Exact payload returned by CloudWise&apos;s REST API
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowJson(false)}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <pre className="overflow-auto bg-slate-950 p-5 text-[11px] leading-relaxed text-emerald-300">
-              {JSON.stringify(estimate, null, 2)}
-            </pre>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

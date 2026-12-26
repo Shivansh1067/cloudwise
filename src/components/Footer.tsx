@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { SYSTEM_PARAMETERS } from '@/config/cloudwise.config';
 
 export function Footer() {
   return (
@@ -11,9 +10,6 @@ export function Footer() {
           </p>
           <p className="mt-0.5">
             All prices come from the fictional ABES Cloud rate card. Costs are simulated — nothing is billed.
-            Config: {Math.round(SYSTEM_PARAMETERS.targetUtilisation * 100)}% target util · min{' '}
-            {SYSTEM_PARAMETERS.minInstances} inst · {SYSTEM_PARAMETERS.scaleUpDelayHours}h scale-up delay ·{' '}
-            {SYSTEM_PARAMETERS.daysPerMonth}-day month.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
@@ -23,12 +19,6 @@ export function Footer() {
           <Link href="/compare" className="hover:text-brand-600">
             Compare
           </Link>
-          <a href="/api/estimate" target="_blank" rel="noreferrer" className="hover:text-brand-600">
-            API Docs
-          </a>
-          <a href="/health" target="_blank" rel="noreferrer" className="hover:text-emerald-600">
-            /health
-          </a>
         </div>
       </div>
     </footer>
