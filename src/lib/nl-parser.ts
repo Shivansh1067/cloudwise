@@ -54,6 +54,7 @@ function parseNumberWithUnit(text: string, regex: RegExp): number | null {
   const num = Number.parseFloat(match[1].replace(/,/g, ''));
   if (!Number.isFinite(num)) return null;
   const unit = (match[2] ?? '').toLowerCase();
+  if (unit === 'lakh') return num * 100000;
   if (unit === 'k' || unit === 'thousand') return num * 1000;
   if (unit === 'tb') return num * 1024;
   return num;
@@ -92,7 +93,7 @@ export function parseWorkloadDeterministic(description: string): ParsedWorkloadR
   }
 
   const users =
-    parseNumberWithUnit(lower, /([\d,.]+)\s*(k|thousand)?\s*(?:users|students|customers|employees|seats|people|members)/) ??
+    parseNumberWithUnit(lower, /([\d,.]+)\s*(k|thousand|lakh)?\s*(?:users|students|customers|employees|seats|people|members)/) ??
     base.users;
 
   const peakRps =
@@ -108,7 +109,7 @@ export function parseWorkloadDeterministic(description: string): ParsedWorkloadR
     base.dataOutGb;
 
   const needsOsControl =
-    /(?:no|without|don't need|do not need|don't want)\s+(?:os|root|kernel|vm)/.test(lower)
+       /(?:no|without|don't need|do not need|don't want)(?:\s+need\s+(?:for|of))?\s+(?:os|root|kernel|vm)/.test(lower)
       ? false
       : /(?:os[\s-]?level|root access|custom kernel|custom os|custom drivers|gpu driver|bare[\s-]?metal|systemd|full vm control)/.test(lower)
       ? true
