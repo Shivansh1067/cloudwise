@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { BookOpen, Layers, ShieldCheck, SlidersHorizontal, Terminal } from 'lucide-react';
 import {
   ABES_RATE_CARD,
@@ -195,36 +194,6 @@ export default function HowWeDecidePage() {
               </tr>
             </tbody>
           </table>
-        </div>
-      </section>
-
-      {/* REST API quick snippet */}
-      <section className="cw-card p-6 space-y-3">
-        <div className="flex items-center gap-2">
-          <Terminal className="h-5 w-5 text-slate-700" />
-          <h2 className="text-lg font-bold text-slate-900">5. REST API Quick Reference</h2>
-        </div>
-        <p className="text-sm text-slate-600">
-          Use <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">POST /api/estimate</code>{' '}
-          to integrate CloudWise programmatically.
-        </p>
-        <pre className="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-relaxed text-slate-100">
-{`curl -X POST https://<your-app>.vercel.app/api/estimate \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "name": "Food Delivery Startup",
-    "users": 600,
-    "hourlyTraffic": [45,25,15,10,10,18,35,65,90,110,150,260,390,360,210,130,145,220,370,460,430,310,180,90],
-    "storageGb": 250,
-    "dataOutGb": 1200,
-    "needsOsControl": false,
-    "dataOnCampus": false
-  }'`}
-        </pre>
-        <div className="pt-2">
-          <Link href="/" className="cw-btn-primary inline-flex">
-            Try It in the Advisor
-          </Link>
         </div>
       </section>
     </div>
